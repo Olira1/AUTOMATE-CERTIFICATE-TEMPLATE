@@ -12,6 +12,8 @@ export interface User {
   status: AccountStatus
   phone?: string
   studentId?: string
+  gender?: 'female' | 'male' | 'prefer_not_to_say'
+  profileImageDataUrl?: string
   createdAt: string
 }
 
@@ -45,6 +47,16 @@ export interface Payment {
   paidAt: string
   reference?: string
   status: 'confirmed' | 'reversed'
+  reversalReason?: string
+}
+
+export interface FeeAssignment {
+  id: string
+  enrollmentId: string
+  assignedAmountEtb: number
+  discountAmountEtb: number
+  discountReason?: string
+  createdAt: string
 }
 
 export interface Certificate {
@@ -56,6 +68,14 @@ export interface Certificate {
   issuedAt?: string
   revokedAt?: string
   revocationReason?: string
+  reissuedFromCertificateId?: string
+}
+
+export interface VerificationEvent {
+  id: string
+  certificateNumber: string
+  result: 'issued' | 'pending' | 'revoked' | 'not_found'
+  accessedAt: string
 }
 
 export interface InstitutionSettings {
@@ -96,7 +116,9 @@ export interface AppData {
   programs: TrainingProgram[]
   enrollments: Enrollment[]
   payments: Payment[]
+  feeAssignments: FeeAssignment[]
   certificates: Certificate[]
+  verificationEvents: VerificationEvent[]
   institution: InstitutionSettings
   systemSettings: SystemSettings
   auditEvents: AuditEvent[]

@@ -11,6 +11,15 @@ import SystemAuditPage from '../features/system-admin/SystemAuditPage'
 import SystemSecurityPage from '../features/system-admin/SystemSecurityPage'
 import SystemBackupPage from '../features/system-admin/SystemBackupPage'
 import SystemProfilePage from '../features/system-admin/SystemProfilePage'
+import CenterDashboard from '../features/fashion-admin/CenterDashboard'
+import CenterInstitutionPage from '../features/fashion-admin/CenterInstitutionPage'
+import StudentsPage from '../features/fashion-admin/StudentsPage'
+import TrainingProgramsPage from '../features/fashion-admin/TrainingProgramsPage'
+import TrainingCompletionPage from '../features/fashion-admin/TrainingCompletionPage'
+import FeeManagementPage from '../features/fashion-admin/FeeManagementPage'
+import CertificateManagementPage from '../features/fashion-admin/CertificateManagementPage'
+import CenterVerificationPage from '../features/fashion-admin/CenterVerificationPage'
+import CenterReportsPage from '../features/fashion-admin/CenterReportsPage'
 import { roleHome } from '../hooks/useRoleRoute'
 import type { UserRole } from '../types/domain'
 
@@ -44,7 +53,16 @@ export default function App() {
     </Route>
     <Route element={<RequireRole allowed={['fashion_admin']} />}>
       <Route element={<AppShell />}>
-        <Route path="/center/dashboard" element={<PhaseOneDashboard />} />
+        <Route path="/center/dashboard" element={<CenterDashboard />} />
+        <Route path="/center/institution" element={<CenterInstitutionPage />} />
+        <Route path="/center/settings" element={<CenterInstitutionPage />} />
+        <Route path="/center/students" element={<StudentsPage />} />
+        <Route path="/center/programs" element={<TrainingProgramsPage />} />
+        <Route path="/center/completion" element={<TrainingCompletionPage />} />
+        <Route path="/center/fees" element={<FeeManagementPage />} />
+        <Route path="/center/certificates" element={<CertificateManagementPage />} />
+        <Route path="/center/verification" element={<CenterVerificationPage />} />
+        <Route path="/center/reports" element={<CenterReportsPage />} />
       </Route>
     </Route>
     <Route element={<RequireRole allowed={['student']} />}>

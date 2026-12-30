@@ -1,2 +1,2 @@
 export const STORAGE_KEY = 'atelier.certificate-management'
-export const STORAGE_VERSION = 2
+export const STORAGE_VERSION = 3

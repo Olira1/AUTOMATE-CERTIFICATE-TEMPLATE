@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, Award, BadgeCheck, BookOpen, CalendarDays, Check, CircleAlert, Clock3, ExternalLink, Fingerprint, Search, ShieldCheck } from 'lucide-react'
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { BrandMark } from '../../components/common/BrandMark'
 import { useDemoData } from '../../app/providers/DemoDataProvider'
@@ -10,7 +10,8 @@ type LookupState = 'idle' | 'found' | 'revoked' | 'pending' | 'not-found'
 export default function CertificateVerificationPage() {
   const { certificateNumber: routeNumber } = useParams<{ certificateNumber: string }>()
   const navigate = useNavigate()
-  const { data } = useDemoData()
+  const { data, updateData } = useDemoData()
+  const lastLookupKey = useRef<string | null>(null)
   const decodedRouteNumber = safeDecode(routeNumber ?? '')
   const [query, setQuery] = useState(decodedRouteNumber)
   const normalizedQuery = query.trim().toUpperCase()
@@ -27,6 +28,21 @@ export default function CertificateVerificationPage() {
         : certificate.status === 'revoked'
           ? 'revoked'
           : 'pending'
+
+  useEffect(() => {
+    if (!routeNumber) {
+      lastLookupKey.current = null
+      return
+    }
+    const certificateNumber = safeDecode(routeNumber).trim().toUpperCase()
+    const key = `${certificateNumber}:${state}`
+    if (lastLookupKey.current === key) return
+    lastLookupKey.current = key
+    if (state === 'idle') return
+    const result: 'issued' | 'pending' | 'revoked' | 'not_found' = state === 'found' ? 'issued' : state === 'not-found' ? 'not_found' : state
+    const verificationEvent = { id: `verify-${globalThis.crypto?.randomUUID?.() ?? Date.now()}`, certificateNumber, result, accessedAt: new Date().toISOString() }
+    updateData({ ...data, verificationEvents: [verificationEvent, ...data.verificationEvents].slice(0, 500) })
+  }, [data, routeNumber, state, updateData])
 
   useEffect(() => {
     setQuery(safeDecode(routeNumber ?? ''))
