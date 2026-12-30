@@ -16,7 +16,7 @@ Build a responsive frontend demonstration for a fashion design training center. 
 - [x] Phase 2 — Public entry and shared workflows: public certificate lookup at `/verify` and `/verify/:certificateNumber`, with issued, pending, revoked, and not-found states. Verification exposes only the fields needed to confirm an issued certificate; internal revocation notes stay private.
 - [x] Phase 3 — System Admin portal: account dashboard, user CRUD/search/filter/status controls, profile editing, system configuration, audit log, demo security controls, and local snapshot export/restore.
 - [x] Phase 4 — Fashion Design Admin portal: center profile/assets, student and program management, explicit completion review, fee assignments/payments/discounts/reversals/receipts, certificate review/PDF/QR/revocation/reissue, public lookup history, and operational reports.
-- [ ] Phase 5 — Student portal.
+- [x] Phase 5 — Student portal: learner dashboard, protected profile edits, training history, fee/balance/payment receipt views, certificate previews/downloads, and copyable public verification links.
 - [ ] Phase 6 — Integration and review.
 
 ## Product boundaries
@@ -144,3 +144,7 @@ src/
 ## Implementation sequence after plan review
 
 Start with workspace/toolchain inspection and the foundation. Then deliver vertical slices in this order: shared/public and role routing → System Admin → Fashion Admin core records and completion → fees → certificates/verification → Student portal → reports and responsive integration review. This keeps dependencies clear while bringing the central certificate lifecycle online early.
+
+
+
+

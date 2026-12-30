@@ -1,27 +1,33 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { useAuth } from './providers/AuthProvider'
 import AppShell from './layouts/AppShell'
-import LandingPage from '../features/auth/LandingPage'
-import PhaseOneDashboard from '../features/dashboard/PhaseOneDashboard'
-import CertificateVerificationPage from '../features/verification/CertificateVerificationPage'
-import SystemAdminDashboard from '../features/system-admin/SystemAdminDashboard'
-import SystemUsersPage from '../features/system-admin/SystemUsersPage'
-import SystemConfigurationPage from '../features/system-admin/SystemConfigurationPage'
-import SystemAuditPage from '../features/system-admin/SystemAuditPage'
-import SystemSecurityPage from '../features/system-admin/SystemSecurityPage'
-import SystemBackupPage from '../features/system-admin/SystemBackupPage'
-import SystemProfilePage from '../features/system-admin/SystemProfilePage'
-import CenterDashboard from '../features/fashion-admin/CenterDashboard'
-import CenterInstitutionPage from '../features/fashion-admin/CenterInstitutionPage'
-import StudentsPage from '../features/fashion-admin/StudentsPage'
-import TrainingProgramsPage from '../features/fashion-admin/TrainingProgramsPage'
-import TrainingCompletionPage from '../features/fashion-admin/TrainingCompletionPage'
-import FeeManagementPage from '../features/fashion-admin/FeeManagementPage'
-import CertificateManagementPage from '../features/fashion-admin/CertificateManagementPage'
-import CenterVerificationPage from '../features/fashion-admin/CenterVerificationPage'
-import CenterReportsPage from '../features/fashion-admin/CenterReportsPage'
 import { roleHome } from '../hooks/useRoleRoute'
 import type { UserRole } from '../types/domain'
+
+const LandingPage = lazy(() => import('../features/auth/LandingPage'))
+const CertificateVerificationPage = lazy(() => import('../features/verification/CertificateVerificationPage'))
+const SystemAdminDashboard = lazy(() => import('../features/system-admin/SystemAdminDashboard'))
+const SystemUsersPage = lazy(() => import('../features/system-admin/SystemUsersPage'))
+const SystemConfigurationPage = lazy(() => import('../features/system-admin/SystemConfigurationPage'))
+const SystemAuditPage = lazy(() => import('../features/system-admin/SystemAuditPage'))
+const SystemSecurityPage = lazy(() => import('../features/system-admin/SystemSecurityPage'))
+const SystemBackupPage = lazy(() => import('../features/system-admin/SystemBackupPage'))
+const SystemProfilePage = lazy(() => import('../features/system-admin/SystemProfilePage'))
+const CenterDashboard = lazy(() => import('../features/fashion-admin/CenterDashboard'))
+const CenterInstitutionPage = lazy(() => import('../features/fashion-admin/CenterInstitutionPage'))
+const StudentsPage = lazy(() => import('../features/fashion-admin/StudentsPage'))
+const TrainingProgramsPage = lazy(() => import('../features/fashion-admin/TrainingProgramsPage'))
+const TrainingCompletionPage = lazy(() => import('../features/fashion-admin/TrainingCompletionPage'))
+const FeeManagementPage = lazy(() => import('../features/fashion-admin/FeeManagementPage'))
+const CertificateManagementPage = lazy(() => import('../features/fashion-admin/CertificateManagementPage'))
+const CenterVerificationPage = lazy(() => import('../features/fashion-admin/CenterVerificationPage'))
+const CenterReportsPage = lazy(() => import('../features/fashion-admin/CenterReportsPage'))
+const StudentDashboard = lazy(() => import('../features/students/StudentDashboard'))
+const StudentProfilePage = lazy(() => import('../features/students/StudentProfilePage'))
+const StudentTrainingPage = lazy(() => import('../features/students/StudentTrainingPage'))
+const StudentFeesPage = lazy(() => import('../features/students/StudentFeesPage'))
+const StudentCertificatesPage = lazy(() => import('../features/students/StudentCertificatesPage'))
 
 function RequireRole({ allowed }: { allowed?: UserRole[] }) {
   const { user } = useAuth()
@@ -36,7 +42,7 @@ function PortalIndex() {
 }
 
 export default function App() {
-  return <Routes>
+  return <Suspense fallback={<div className="route-loading">Loading workspace…</div>}><Routes>
     <Route path="/" element={<LandingPage />} />
     <Route path="/verify" element={<CertificateVerificationPage />} />
     <Route path="/verify/:certificateNumber" element={<CertificateVerificationPage />} />
@@ -67,10 +73,14 @@ export default function App() {
     </Route>
     <Route element={<RequireRole allowed={['student']} />}>
       <Route element={<AppShell />}>
-        <Route path="/student/dashboard" element={<PhaseOneDashboard />} />
+        <Route path="/student/dashboard" element={<StudentDashboard />} />
+        <Route path="/student/profile" element={<StudentProfilePage />} />
+        <Route path="/student/training" element={<StudentTrainingPage />} />
+        <Route path="/student/fees" element={<StudentFeesPage />} />
+        <Route path="/student/certificates" element={<StudentCertificatesPage />} />
       </Route>
     </Route>
     <Route path="/portal" element={<PortalIndex />} />
     <Route path="*" element={<Navigate to="/portal" replace />} />
-  </Routes>
+  </Routes></Suspense>
 }
