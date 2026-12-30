@@ -4,6 +4,13 @@ import AppShell from './layouts/AppShell'
 import LandingPage from '../features/auth/LandingPage'
 import PhaseOneDashboard from '../features/dashboard/PhaseOneDashboard'
 import CertificateVerificationPage from '../features/verification/CertificateVerificationPage'
+import SystemAdminDashboard from '../features/system-admin/SystemAdminDashboard'
+import SystemUsersPage from '../features/system-admin/SystemUsersPage'
+import SystemConfigurationPage from '../features/system-admin/SystemConfigurationPage'
+import SystemAuditPage from '../features/system-admin/SystemAuditPage'
+import SystemSecurityPage from '../features/system-admin/SystemSecurityPage'
+import SystemBackupPage from '../features/system-admin/SystemBackupPage'
+import SystemProfilePage from '../features/system-admin/SystemProfilePage'
 import { roleHome } from '../hooks/useRoleRoute'
 import type { UserRole } from '../types/domain'
 
@@ -24,11 +31,25 @@ export default function App() {
     <Route path="/" element={<LandingPage />} />
     <Route path="/verify" element={<CertificateVerificationPage />} />
     <Route path="/verify/:certificateNumber" element={<CertificateVerificationPage />} />
-    <Route element={<RequireRole />}>
+    <Route element={<RequireRole allowed={['system_admin']} />}>
       <Route element={<AppShell />}>
-        <Route path="/system/dashboard" element={<RequireRole allowed={['system_admin']} />}><Route index element={<PhaseOneDashboard />} /></Route>
-        <Route path="/center/dashboard" element={<RequireRole allowed={['fashion_admin']} />}><Route index element={<PhaseOneDashboard />} /></Route>
-        <Route path="/student/dashboard" element={<RequireRole allowed={['student']} />}><Route index element={<PhaseOneDashboard />} /></Route>
+        <Route path="/system/dashboard" element={<SystemAdminDashboard />} />
+        <Route path="/system/users" element={<SystemUsersPage />} />
+        <Route path="/system/configuration" element={<SystemConfigurationPage />} />
+        <Route path="/system/audit" element={<SystemAuditPage />} />
+        <Route path="/system/security" element={<SystemSecurityPage />} />
+        <Route path="/system/backup" element={<SystemBackupPage />} />
+        <Route path="/system/profile" element={<SystemProfilePage />} />
+      </Route>
+    </Route>
+    <Route element={<RequireRole allowed={['fashion_admin']} />}>
+      <Route element={<AppShell />}>
+        <Route path="/center/dashboard" element={<PhaseOneDashboard />} />
+      </Route>
+    </Route>
+    <Route element={<RequireRole allowed={['student']} />}>
+      <Route element={<AppShell />}>
+        <Route path="/student/dashboard" element={<PhaseOneDashboard />} />
       </Route>
     </Route>
     <Route path="/portal" element={<PortalIndex />} />

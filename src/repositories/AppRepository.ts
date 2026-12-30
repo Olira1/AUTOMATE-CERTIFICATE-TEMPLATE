@@ -18,17 +18,27 @@ export interface AppRepository {
   reset(): AppData
 }
 
-function isAppData(value: unknown): value is AppData {
+export function isAppData(value: unknown): value is AppData {
   if (!value || typeof value !== 'object') return false
   const data = value as Partial<AppData>
+  const settings = data.systemSettings
+  const institution = data.institution
   return Array.isArray(data.users)
     && Array.isArray(data.programs)
     && Array.isArray(data.enrollments)
     && Array.isArray(data.payments)
     && Array.isArray(data.certificates)
     && Array.isArray(data.auditEvents)
-    && !!data.institution
-    && !!data.systemSettings
+    && data.users.every((item) => !!item && typeof item.id === 'string' && typeof item.name === 'string' && typeof item.email === 'string' && ['system_admin', 'fashion_admin', 'student'].includes(item.role) && ['active', 'inactive'].includes(item.status))
+    && data.programs.every((item) => !!item && typeof item.id === 'string' && typeof item.name === 'string' && typeof item.feeEtb === 'number')
+    && data.enrollments.every((item) => !!item && typeof item.id === 'string' && typeof item.studentUserId === 'string' && typeof item.programId === 'string')
+    && data.payments.every((item) => !!item && typeof item.id === 'string' && typeof item.amountEtb === 'number')
+    && data.certificates.every((item) => !!item && typeof item.id === 'string' && typeof item.certificateNumber === 'string')
+    && data.auditEvents.every((item) => !!item && typeof item.id === 'string' && typeof item.action === 'string')
+    && !!institution && typeof institution.name === 'string' && typeof institution.requireFullPaymentForCertificate === 'boolean'
+    && !!settings && settings.currency === 'ETB' && ['en-GB', 'en-US'].includes(settings.dateFormat)
+    && typeof settings.platformName === 'string' && typeof settings.supportEmail === 'string'
+    && typeof settings.sessionTimeoutMinutes === 'number' && typeof settings.maintenanceMode === 'boolean'
 }
 
 export class LocalStorageAppRepository implements AppRepository {

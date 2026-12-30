@@ -14,7 +14,7 @@ Build a responsive frontend demonstration for a fashion design training center. 
 
 - [x] Phase 1 — Foundation and design system: Vite/React/TypeScript/Tailwind setup, shared visual foundation, typed domain, versioned localStorage repository, demo seed/reset, and role-aware dashboard shell.
 - [x] Phase 2 — Public entry and shared workflows: public certificate lookup at `/verify` and `/verify/:certificateNumber`, with issued, pending, revoked, and not-found states. Verification exposes only the fields needed to confirm an issued certificate; internal revocation notes stay private.
-- [ ] Phase 3 — System Admin portal.
+- [x] Phase 3 — System Admin portal: account dashboard, user CRUD/search/filter/status controls, profile editing, system configuration, audit log, demo security controls, and local snapshot export/restore.
 - [ ] Phase 4 — Fashion Design Admin portal.
 - [ ] Phase 5 — Student portal.
 - [ ] Phase 6 — Integration and review.

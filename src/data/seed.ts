@@ -61,7 +61,17 @@ export const seedData: AppData = {
     description: 'Practical fashion education for the next generation of Ethiopian designers.',
     requireFullPaymentForCertificate: false,
   },
-  systemSettings: { currency: 'ETB', dateFormat: 'en-GB', demoMode: true },
+  systemSettings: {
+    currency: 'ETB',
+    dateFormat: 'en-GB',
+    demoMode: true,
+    platformName: 'Atelier Certificate Workspace',
+    supportEmail: 'support@atelier.demo',
+    sessionTimeoutMinutes: 60,
+    maintenanceMode: false,
+    adminTwoFactorDemo: false,
+    loginNotificationsDemo: true,
+  },
   auditEvents: [
     { id: 'audit-1', actorUserId: 'user-system-1', action: 'Created user account', target: 'Mekdes Tadesse', occurredAt: created(3) },
     { id: 'audit-2', actorUserId: 'user-fashion-1', action: 'Confirmed training completion', target: 'Liya Abebe', occurredAt: '2026-06-02T11:30:00.000Z' },

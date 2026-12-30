@@ -1,4 +1,4 @@
-import { appRepository } from '../repositories/AppRepository'
+import { appRepository, isAppData } from '../repositories/AppRepository'
 import type { AppData } from '../types/domain'
 
 export const demoDataService = {
@@ -10,5 +10,15 @@ export const demoDataService = {
   },
   reset() {
     return appRepository.reset()
+  },
+  parseSnapshot(raw: string): AppData | null {
+    try {
+      const parsed: unknown = JSON.parse(raw)
+      if (!parsed || typeof parsed !== 'object') return null
+      const candidate = 'data' in parsed ? (parsed as { data: unknown }).data : parsed
+      return isAppData(candidate) ? candidate : null
+    } catch {
+      return null
+    }
   },
 }

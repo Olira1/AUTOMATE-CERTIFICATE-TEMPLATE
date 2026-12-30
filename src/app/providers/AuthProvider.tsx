@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { User, UserRole } from '../../types/domain'
 import { useDemoData } from './DemoDataProvider'
 
@@ -20,6 +20,17 @@ function getInitialUser(data: User[]): User | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const { data } = useDemoData()
   const [user, setUser] = useState(() => getInitialUser(data.users))
+
+  useEffect(() => {
+    if (!user) return
+    const refreshed = data.users.find((account) => account.id === user.id && account.status === 'active')
+    if (!refreshed) {
+      window.sessionStorage.removeItem(SESSION_KEY)
+      setUser(null)
+    } else if (refreshed !== user) {
+      setUser(refreshed)
+    }
+  }, [data.users, user])
 
   const signInAs = useCallback((role: UserRole) => {
     const account = data.users.find((candidate) => candidate.role === role && candidate.status === 'active')

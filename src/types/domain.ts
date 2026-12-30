@@ -81,8 +81,14 @@ export interface AuditEvent {
 
 export interface SystemSettings {
   currency: 'ETB'
-  dateFormat: 'en-GB'
+  dateFormat: 'en-GB' | 'en-US'
   demoMode: true
+  platformName: string
+  supportEmail: string
+  sessionTimeoutMinutes: number
+  maintenanceMode: boolean
+  adminTwoFactorDemo: boolean
+  loginNotificationsDemo: boolean
 }
 
 export interface AppData {
