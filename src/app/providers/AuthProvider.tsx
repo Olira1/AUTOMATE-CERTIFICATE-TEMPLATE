@@ -1,0 +1,44 @@
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import type { User, UserRole } from '../../types/domain'
+import { useDemoData } from './DemoDataProvider'
+
+interface AuthContextValue {
+  user: User | null
+  signInAs: (role: UserRole) => void
+  signOut: () => void
+}
+
+const AuthContext = createContext<AuthContextValue | null>(null)
+const SESSION_KEY = 'atelier.demo-session'
+
+function getInitialUser(data: User[]): User | null {
+  if (typeof window === 'undefined') return null
+  const id = window.sessionStorage.getItem(SESSION_KEY)
+  return data.find((user) => user.id === id && user.status === 'active') ?? null
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const { data } = useDemoData()
+  const [user, setUser] = useState(() => getInitialUser(data.users))
+
+  const signInAs = useCallback((role: UserRole) => {
+    const account = data.users.find((candidate) => candidate.role === role && candidate.status === 'active')
+    if (!account) return
+    window.sessionStorage.setItem(SESSION_KEY, account.id)
+    setUser(account)
+  }, [data.users])
+
+  const signOut = useCallback(() => {
+    window.sessionStorage.removeItem(SESSION_KEY)
+    setUser(null)
+  }, [])
+
+  const value = useMemo(() => ({ user, signInAs, signOut }), [user, signInAs, signOut])
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+}
+
+export function useAuth() {
+  const value = useContext(AuthContext)
+  if (!value) throw new Error('useAuth must be used inside AuthProvider')
+  return value
+}
