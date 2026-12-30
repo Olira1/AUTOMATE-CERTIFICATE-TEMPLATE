@@ -4,11 +4,10 @@
 
 Build a responsive frontend demonstration for a fashion design training center. The application will support three authenticated demo roles (System Admin, Fashion Design Admin, Student) and a public certificate verification page. It will use the existing project setup where possible, persist demo data through a versioned localStorage repository layer, and remain structured for a future API backend.
 
-## Current workspace findings
+## Initial workspace findings
 
-- The workspace currently contains only the `.git` directory; no application source, `package.json`, routing setup, styling configuration, or reusable UI components are present.
-- Treat the workspace as a new frontend project unless additional files are provided before implementation.
-- The reference screenshot informs the visual direction only: warm white/cream surfaces, orange accents, dark navy navigation, restrained borders and shadows, polished cards, clear typography, and responsive layouts. Do not reuse its branding, copy, or business content.
+- At the start of implementation, the workspace contained only the `.git` directory; the application was created as a new frontend project.
+- The reference screenshot informed the visual direction only: warm white/cream surfaces, orange accents, dark navy navigation, restrained borders and shadows, polished cards, clear typography, and responsive layouts. The implementation uses original branding and copy.
 
 ## Progress
 
@@ -17,7 +16,7 @@ Build a responsive frontend demonstration for a fashion design training center. 
 - [x] Phase 3 — System Admin portal: account dashboard, user CRUD/search/filter/status controls, profile editing, system configuration, audit log, demo security controls, and local snapshot export/restore.
 - [x] Phase 4 — Fashion Design Admin portal: center profile/assets, student and program management, explicit completion review, fee assignments/payments/discounts/reversals/receipts, certificate review/PDF/QR/revocation/reissue, public lookup history, and operational reports.
 - [x] Phase 5 — Student portal: learner dashboard, protected profile edits, training history, fee/balance/payment receipt views, certificate previews/downloads, and copyable public verification links.
-- [ ] Phase 6 — Integration and review.
+- [x] Phase 6 — Integration and review.
 
 ## Product boundaries
 
@@ -117,6 +116,8 @@ src/
 - Review empty/error states, responsive behavior, accessibility, persistence after refresh, and every role's navigation and business flows.
 - When implementation is requested, run the available type/build checks and exercise the key routes/workflows; report any limitations clearly.
 
+**Phase 6 review completed:** corrected the seed timeline so Liya Abebe's recorded completion and audit event precede the issued certificate; confirmed the seed contains 12 accounts (including 10 students), five programs, ten enrollments, payments, and issued/pending/revoked certificates. `npm run typecheck` and `npm run build` pass. Browser smoke checks confirmed the public home, issued and revoked verification views, and the dashboards for all three demo roles. Full CRUD, payment correction, certificate reissue, narrow-screen layout, persistence after a hard refresh, and the not-found verification state were not exhaustively exercised.
+
 ## Business rules to preserve
 
 - A certificate may be reviewed only after explicit training completion is recorded.
@@ -131,11 +132,11 @@ src/
 
 - [ ] Project setup reuses existing suitable tooling and adds no unnecessary dependencies.
 - [ ] Shared design is consistent with the supplied visual direction and works on mobile/tablet/desktop.
-- [ ] Each authenticated role has a separate layout, dashboard, and role-appropriate navigation.
-- [ ] Public verification is accessible without sign-in and handles valid/revoked/not-found numbers.
+- [x] Each authenticated role has a separate layout, dashboard, and role-appropriate navigation.
+- [ ] Public verification is accessible without sign-in and handles valid/revoked/not-found numbers. (Issued and revoked states were smoke checked; not-found was not checked.)
 - [ ] Data access is behind repository/service boundaries; no feature component reads or writes localStorage directly.
 - [ ] Stored data is versioned, refresh-persistent, recoverable from malformed values, and resettable for demos.
-- [ ] Seed data meets the requested counts and financial/relationship consistency.
+- [x] Seed data meets the requested counts and financial/relationship consistency.
 - [ ] Student, training, completion, payment, certificate, and reporting flows are connected and operational.
 - [ ] Payment corrections preserve history; certificate revocation/reissue preserve history.
 - [ ] No backend, online gateway, subscription billing, extra authenticated role, or role/permission management is introduced.

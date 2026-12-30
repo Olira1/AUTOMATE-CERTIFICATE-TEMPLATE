@@ -29,7 +29,7 @@ export const seedData: AppData = {
     const programIds = ['program-fashion', 'program-pattern', 'program-garment', 'program-textile', 'program-fashion', 'program-advanced', 'program-pattern', 'program-garment', 'program-textile', 'program-fashion']
     const startDates = ['2025-10-10', '2026-03-10', '2026-05-10', '2026-09-10', '2025-09-10', '2026-01-10', '2026-11-10', '2026-08-10', '2025-09-10', '2026-04-10']
     const expectedDates = ['2026-07-10', '2026-09-10', '2026-11-10', '2027-01-10', '2026-06-10', '2027-01-10', '2027-05-10', '2027-02-10', '2026-01-10', '2027-01-10']
-    const completionDates = ['2026-08-10', '', '', '', '2026-07-10', '', '', '', '2026-02-10', '']
+    const completionDates = ['2026-06-10', '', '', '', '2026-07-10', '', '', '', '2026-02-10', '']
     const status = statuses[index]
     return {
       id: `enrollment-${index + 1}`,
@@ -90,7 +90,7 @@ export const seedData: AppData = {
   },
   auditEvents: [
     { id: 'audit-1', actorUserId: 'user-system-1', action: 'Created user account', target: 'Mekdes Tadesse', occurredAt: created(3) },
-    { id: 'audit-2', actorUserId: 'user-fashion-1', action: 'Confirmed training completion', target: 'Liya Abebe', occurredAt: '2026-06-02T11:30:00.000Z' },
+    { id: 'audit-2', actorUserId: 'user-fashion-1', action: 'Confirmed training completion', target: 'Liya Abebe', occurredAt: '2026-06-10T09:00:00.000Z' },
     { id: 'audit-3', actorUserId: 'user-fashion-1', action: 'Issued certificate', target: 'CERT-2026-0001', occurredAt: '2026-07-10T09:00:00.000Z' },
   ],
 }
