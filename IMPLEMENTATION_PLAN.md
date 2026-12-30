@@ -10,6 +10,15 @@ Build a responsive frontend demonstration for a fashion design training center. 
 - Treat the workspace as a new frontend project unless additional files are provided before implementation.
 - The reference screenshot informs the visual direction only: warm white/cream surfaces, orange accents, dark navy navigation, restrained borders and shadows, polished cards, clear typography, and responsive layouts. Do not reuse its branding, copy, or business content.
 
+## Progress
+
+- [x] Phase 1 — Foundation and design system: Vite/React/TypeScript/Tailwind setup, shared visual foundation, typed domain, versioned localStorage repository, demo seed/reset, and role-aware dashboard shell.
+- [x] Phase 2 — Public entry and shared workflows: public certificate lookup at `/verify` and `/verify/:certificateNumber`, with issued, pending, revoked, and not-found states. Verification exposes only the fields needed to confirm an issued certificate; internal revocation notes stay private.
+- [ ] Phase 3 — System Admin portal.
+- [ ] Phase 4 — Fashion Design Admin portal.
+- [ ] Phase 5 — Student portal.
+- [ ] Phase 6 — Integration and review.
+
 ## Product boundaries
 
 - Frontend only; no backend, database server, external API, or online payment integration.

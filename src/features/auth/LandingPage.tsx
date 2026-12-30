@@ -1,5 +1,5 @@
 import { ArrowRight, Award, BookOpenCheck, Check, Scissors, ShieldCheck, Sparkles, UsersRound } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { BrandMark } from '../../components/common/BrandMark'
 import { roleHome, roleLabel } from '../../hooks/useRoleRoute'
 import { useAuth } from '../../app/providers/AuthProvider'
@@ -17,7 +17,7 @@ export default function LandingPage() {
   if (user) {
     return <div className="landing-wrap"><header className="landing-nav"><BrandMark /><button className="button button-quiet" onClick={() => { navigate(roleHome[user.role]) }}>Open workspace <ArrowRight size={16} /></button></header><LandingHero /><section className="portal-section"><div className="section-heading"><span className="eyebrow">YOUR WORKSPACE</span><h2>Continue where you left off</h2><p>Choose a demo portal to explore its workspace.</p></div><RoleCards onChoose={(role) => { signInAs(role); navigate(roleHome[role]) }} /></section></div>
   }
-  return <div className="landing-wrap"><header className="landing-nav"><BrandMark /><div className="nav-right"><span className="status-pill"><i /> Demo environment</span><span className="nav-divider" /><span className="nav-small">Addis Ababa, Ethiopia</span></div></header><LandingHero /><section className="portal-section"><div className="section-heading"><span className="eyebrow">CHOOSE A WORKSPACE</span><h2>Welcome to your center</h2><p>Select a demo role to enter the certificate management workspace.</p></div><RoleCards onChoose={(role) => { signInAs(role); navigate(roleHome[role]) }} /></section><footer className="landing-footer"><span>© 2026 Atelier Fashion Training Center</span><span>Built for organized learning and trusted credentials</span></footer></div>
+  return <div className="landing-wrap"><header className="landing-nav"><BrandMark /><div className="nav-right"><Link className="public-verify-link" to="/verify">Verify a certificate <ArrowRight size={14} /></Link><span className="nav-divider" /><span className="status-pill"><i /> Demo environment</span><span className="nav-divider" /><span className="nav-small">Addis Ababa, Ethiopia</span></div></header><LandingHero /><section className="portal-section"><div className="section-heading"><span className="eyebrow">CHOOSE A WORKSPACE</span><h2>Welcome to your center</h2><p>Select a demo role to enter the certificate management workspace.</p></div><RoleCards onChoose={(role) => { signInAs(role); navigate(roleHome[role]) }} /></section><footer className="landing-footer"><span>© 2026 Atelier Fashion Training Center</span><span>Built for organized learning and trusted credentials</span></footer></div>
 }
 
 function LandingHero() {
