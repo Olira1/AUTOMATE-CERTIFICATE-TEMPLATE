@@ -25,6 +25,32 @@ export function getFinancialSummary(data: AppData) {
   return { expectedEtb, collectedEtb, outstandingEtb: enrollments.reduce((sum, enrollment) => sum + getEnrollmentFinance(data, enrollment.id).outstandingEtb, 0) }
 }
 
+export interface AdminBatchCollection {
+  fashionAdminUserId: string
+  fashionAdminName: string
+  batchName: string
+  confirmedEtb: number
+  reversedEtb: number
+  paymentCount: number
+}
+
+export function getAdminBatchCollections(data: AppData): AdminBatchCollection[] {
+  const admins = data.users.filter((user) => user.role === 'fashion_admin')
+  const batches = [...new Set(data.enrollments.map((enrollment) => enrollment.batchName || 'Batch Unassigned'))]
+  return admins.flatMap((admin) => batches.map((batchName) => {
+    const enrollmentIds = new Set(data.enrollments.filter((enrollment) => (enrollment.batchName || 'Batch Unassigned') === batchName).map((enrollment) => enrollment.id))
+    const payments = data.payments.filter((payment) => payment.recordedByUserId === admin.id && enrollmentIds.has(payment.enrollmentId))
+    return {
+      fashionAdminUserId: admin.id,
+      fashionAdminName: admin.name,
+      batchName,
+      confirmedEtb: payments.filter((payment) => payment.status === 'confirmed').reduce((sum, payment) => sum + payment.amountEtb, 0),
+      reversedEtb: payments.filter((payment) => payment.status === 'reversed').reduce((sum, payment) => sum + payment.amountEtb, 0),
+      paymentCount: payments.length,
+    }
+  })).sort((a, b) => a.fashionAdminName.localeCompare(b.fashionAdminName) || a.batchName.localeCompare(b.batchName))
+}
+
 export function getEnrollmentForStudent(data: AppData, studentId: string) {
   return data.enrollments.filter((item) => item.studentUserId === studentId)
 }

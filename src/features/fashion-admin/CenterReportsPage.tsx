@@ -9,7 +9,7 @@ type ReportKind = 'students' | 'programs' | 'completion' | 'certificates' | 'fin
 const money = new Intl.NumberFormat('en-ET', { style: 'currency', currency: 'ETB', maximumFractionDigits: 0 })
 
 export default function CenterReportsPage() {
-  const { data } = useDemoData()
+  const { scopedData: data } = useDemoData()
   const [kind, setKind] = useState<ReportKind>('students')
   const financial = getFinancialSummary(data)
   const rows = useMemo(() => getReportRows(data, kind), [data, kind])

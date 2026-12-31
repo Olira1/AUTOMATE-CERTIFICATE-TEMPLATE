@@ -12,8 +12,11 @@ export interface User {
   status: AccountStatus
   phone?: string
   studentId?: string
+  fashionAdminUserId?: string
   gender?: 'female' | 'male' | 'prefer_not_to_say'
   profileImageDataUrl?: string
+  certificateTemplateDataUrl?: string
+  certificateTemplateName?: string
   createdAt: string
 }
 
@@ -31,6 +34,7 @@ export interface Enrollment {
   id: string
   studentUserId: string
   programId: string
+  batchName?: string
   startedAt: string
   expectedCompletionAt: string
   status: TrainingStatus
@@ -42,6 +46,7 @@ export interface Payment {
   id: string
   studentUserId: string
   enrollmentId: string
+  recordedByUserId?: string
   amountEtb: number
   method: PaymentMethod
   paidAt: string

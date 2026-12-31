@@ -5,7 +5,7 @@ import { useDemoData } from '../../app/providers/DemoDataProvider'
 import { formatDate } from '../system-admin/systemAdminUtils'
 
 export default function CenterVerificationPage() {
-  const { data } = useDemoData()
+  const { scopedData: data } = useDemoData()
   const [query, setQuery] = useState('')
   const certificate = useMemo(() => query.trim() ? data.certificates.find((item) => item.certificateNumber.toLowerCase() === query.trim().toLowerCase()) : undefined, [data.certificates, query])
   const lookups = useMemo(() => [...data.verificationEvents].filter((event) => !query.trim() || event.certificateNumber.toLowerCase().includes(query.trim().toLowerCase())).sort((a, b) => b.accessedAt.localeCompare(a.accessedAt)).slice(0, 100), [data.verificationEvents, query])

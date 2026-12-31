@@ -6,18 +6,24 @@ export async function downloadCertificatePdf(certificate: Certificate, data: App
   const enrollment = data.enrollments.find((item) => item.id === certificate.enrollmentId)
   const program = data.programs.find((item) => item.id === enrollment?.programId)
   if (!student || !enrollment || !program || certificate.status !== 'issued') return
+  const fashionAdmin = data.users.find((item) => item.id === student.fashionAdminUserId)
+  const templateImage = fashionAdmin?.certificateTemplateDataUrl?.startsWith('data:image/') ? fashionAdmin.certificateTemplateDataUrl : undefined
   const verificationUrl = `${window.location.origin}/verify/${encodeURIComponent(certificate.certificateNumber)}`
   const [{ jsPDF }, { default: QRCode }] = await Promise.all([import('jspdf'), import('qrcode')])
   const qr = await QRCode.toDataURL(verificationUrl, { errorCorrectionLevel: 'M', margin: 1, width: 300 })
   const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' })
-  doc.setFillColor(255, 250, 241)
-  doc.rect(0, 0, 297, 210, 'F')
-  doc.setDrawColor(212, 170, 123)
-  doc.setLineWidth(1.1)
-  doc.rect(9, 9, 279, 192)
-  doc.setDrawColor(234, 211, 181)
-  doc.setLineWidth(.3)
-  doc.rect(13, 13, 271, 184)
+  if (templateImage) {
+    await addDataImage(doc, templateImage, 0, 0, 297, 210)
+  } else {
+    doc.setFillColor(255, 250, 241)
+    doc.rect(0, 0, 297, 210, 'F')
+    doc.setDrawColor(212, 170, 123)
+    doc.setLineWidth(1.1)
+    doc.rect(9, 9, 279, 192)
+    doc.setDrawColor(234, 211, 181)
+    doc.setLineWidth(.3)
+    doc.rect(13, 13, 271, 184)
+  }
   if (data.institution.logoDataUrl) await addDataImage(doc, data.institution.logoDataUrl, 20, 18, 24, 24)
   doc.setTextColor(23, 32, 51)
   doc.setFont('times', 'bold')

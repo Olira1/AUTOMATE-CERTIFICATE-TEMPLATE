@@ -15,7 +15,7 @@ const SystemSecurityPage = lazy(() => import('../features/system-admin/SystemSec
 const SystemBackupPage = lazy(() => import('../features/system-admin/SystemBackupPage'))
 const SystemProfilePage = lazy(() => import('../features/system-admin/SystemProfilePage'))
 const CenterDashboard = lazy(() => import('../features/fashion-admin/CenterDashboard'))
-const CenterInstitutionPage = lazy(() => import('../features/fashion-admin/CenterInstitutionPage'))
+const CenterSettingsPage = lazy(() => import('../features/fashion-admin/CenterSettingsPage'))
 const StudentsPage = lazy(() => import('../features/fashion-admin/StudentsPage'))
 const TrainingProgramsPage = lazy(() => import('../features/fashion-admin/TrainingProgramsPage'))
 const TrainingCompletionPage = lazy(() => import('../features/fashion-admin/TrainingCompletionPage'))
@@ -60,8 +60,8 @@ export default function App() {
     <Route element={<RequireRole allowed={['fashion_admin']} />}>
       <Route element={<AppShell />}>
         <Route path="/center/dashboard" element={<CenterDashboard />} />
-        <Route path="/center/institution" element={<CenterInstitutionPage />} />
-        <Route path="/center/settings" element={<CenterInstitutionPage />} />
+        <Route path="/center/institution" element={<Navigate to="/center/settings" replace />} />
+        <Route path="/center/settings" element={<CenterSettingsPage />} />
         <Route path="/center/students" element={<StudentsPage />} />
         <Route path="/center/programs" element={<TrainingProgramsPage />} />
         <Route path="/center/completion" element={<TrainingCompletionPage />} />

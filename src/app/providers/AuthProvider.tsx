@@ -4,7 +4,7 @@ import { useDemoData } from './DemoDataProvider'
 
 interface AuthContextValue {
   user: User | null
-  signInAs: (role: UserRole) => void
+  signInAs: (role: UserRole, userId?: string) => void
   signOut: () => void
 }
 
@@ -32,8 +32,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [data.users, user])
 
-  const signInAs = useCallback((role: UserRole) => {
-    const account = data.users.find((candidate) => candidate.role === role && candidate.status === 'active')
+  const signInAs = useCallback((role: UserRole, userId?: string) => {
+    const account = data.users.find((candidate) => candidate.id === userId && candidate.role === role && candidate.status === 'active')
+      ?? data.users.find((candidate) => candidate.role === role && candidate.status === 'active')
     if (!account) return
     window.sessionStorage.setItem(SESSION_KEY, account.id)
     setUser(account)
